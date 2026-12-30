@@ -1,99 +1,147 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Для Зули ✦ 2027</title>
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d2b"><title>Зуле · 2027</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101332;color:ivory;text-align:center;font-family:Georgia,serif}canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}main{min-height:100svh;display:grid;place-items:center;padding:2rem 1rem 13svh}small{font:600 12px Arial;letter-spacing:5px;color:#ffe3b1}h1{font:normal clamp(38px,7vw,94px)/1.05 Georgia;margin:24px 0 34px;letter-spacing:-.045em;text-shadow:0 4px 25px #21204a}i{color:#ffe4b3;font-size:1.18em}button{border:0;border-radius:40px;background:#ffe5b7;color:#322345;font:bold 16px Arial;padding:17px 28px;cursor:pointer;box-shadow:0 0 36px #ffdfaa40;transition:.3s}button:hover{transform:translateY(-3px);background:ivory}article{max-width:475px;background:#fffaed;color:#332544;padding:30px clamp(20px,5vw,45px);border-radius:6px;box-shadow:0 15px 65px #100b364d;animation:rise .6s}article button{background:#372e54;color:white}article button:hover{background:#514772}h2{font:italic 36px Georgia;margin:0}p{font:18px/1.5 Georgia} @keyframes rise{from{opacity:0;transform:translateY(22px)}}@media(prefers-reduced-motion:reduce){article{animation:none}}
-
-main{pointer-events:none}article,button{pointer-events:auto}
-h2{font-size:clamp(26px,4vw,34px)}p{font-size:17px;margin:14px 0;text-align:left}
-#again{display:block;margin:12px auto 0;color:ivory;background:#14143a88;border:1px solid #fff6;font-size:14px;padding:12px 19px}
-#again[hidden],#hint[hidden]{display:none}
-#hint{display:block;font:14px Arial;margin-top:20px;text-shadow:0 1px 5px #101233}
-#note{max-width:380px;font:19px/1.42 Georgia;margin:0 auto 18px;text-shadow:0 1px 6px #121336}
-#note:empty{display:none}
-section{padding-top:6svh}section.end h1{font-size:clamp(36px,6vw,70px);margin:16px auto}
-#again:hover{background:#24204a}
+*{box-sizing:border-box}
+body{margin:0;background:#100d2b;color:#fff9f4;font-family:Georgia,serif;text-align:center}
+.sky,canvas,.sky:before,.sky:after{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+.sky{overflow:hidden;background:radial-gradient(ellipse at 50% 103%,#ffc294,transparent 38%),linear-gradient(#070b22,#202458 38%,#774880 68%,#ef8d95 89%)}
+.sky:before,.sky:after{content:"";height:55%;width:140%;left:-20%;background:radial-gradient(ellipse at 55% 0,#7785ff77,transparent 65%),radial-gradient(ellipse at 25% 0,#5cfad352,transparent 50%);filter:blur(26px);transform-origin:center;animation:drift 13s ease-in-out infinite alternate}
+.sky:after{background:radial-gradient(ellipse at 75% 0,#f385fd66,transparent 56%);animation-delay:-10s}
+@keyframes drift{from{transform:rotate(-14deg) translate(-9%,-10%)}to{transform:rotate(11deg) translate(12%,9%)}}
+main{position:relative;min-height:100svh;display:grid;place-items:center;padding:94px 16px 108px;pointer-events:none}
+button{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:11px;font:600 15px system-ui;padding:16px 26px;border-radius:99px;border:1px solid #fff9;color:#321e43;background:linear-gradient(115deg,#fff3cc,#ffc9b9,#e0baff,#ffe0b2);background-size:220%;box-shadow:0 10px 35px #18093955,0 0 36px #ffaeb64d,inset 0 2px 3px #fffc;transition:transform .35s,background-position .7s,box-shadow .4s}
+button:hover{transform:translateY(-3px);background-position:100%;box-shadow:0 10px 42px #ffb1cc66}
+button:active{transform:scale(.95)}button:focus-visible{outline:3px solid white;outline-offset:5px}
+.glass{color:white;font:500 14px system-ui;border-color:#ffffff40;background:linear-gradient(145deg,#ffffff25,#22123740);backdrop-filter:blur(15px);box-shadow:inset 0 1px #ffffff28,0 7px 22px #130a3026;padding:11px 17px}
+nav{position:absolute;z-index:3;top:22px;padding:0 5vw;width:100%;display:flex;justify-content:space-between;align-items:center}
+small{font:500 12px system-ui;letter-spacing:4px;color:#fff0ce}
+h1{font:normal clamp(39px,7.3vw,98px)/1.03 Georgia;letter-spacing:-.048em;margin:0 0 30px;text-shadow:0 8px 35px #1a123c55}
+em{display:block;font-size:1.24em;background:linear-gradient(120deg,#ffe1d3,#fff2c9,#ffc4d9,#fff);color:transparent;background-clip:text;background-size:200%;animation:shine 5s infinite alternate}
+@keyframes shine{to{background-position:100%}}
+section,article{animation:enter 1s cubic-bezier(.18,.78,.24,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(26px) scale(.95);filter:blur(7px)}}
+.mail{margin:0 auto 28px;width:112px;height:73px;position:relative;perspective:480px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 12px 20px #15082466)}
+@keyframes float{50%{transform:translateY(-8px) rotate(3deg)}}
+.mail div{position:absolute;inset:0;border-radius:6px;background:linear-gradient(155deg,#ab7799,#fcb9ad)}
+.mail .paper{inset:5px 7px;background:#fff8df;color:#b96881;transition:transform .45s .27s;padding-top:8px}
+.mail .front{background:linear-gradient(32deg,#fff3de 49%,transparent 50%),linear-gradient(-32deg,#f9d6c2 49%,transparent 50%)}
+.mail .lid{background:linear-gradient(#fff9e9,#ffcbb3);clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top;transition:transform .45s}
+.mail b{position:absolute;top:44%;left:38%;width:27px;line-height:27px;border-radius:50%;background:radial-gradient(at 35% 20%,#dc7590,#821942);box-shadow:0 2px 4px #7a254667;color:#ffe6ac;transition:.2s}
+.opening b{opacity:0}.opening .lid{transform:rotateX(179deg)}.opening .paper{transform:translateY(-35px)}
+.opening{animation:leave .4s .65s forwards}
+@keyframes leave{to{transform:translateY(-20px);opacity:0}}
+article{width:min(465px,100%);padding:32px clamp(21px,5vw,40px);border-radius:25px;color:#392342;background:radial-gradient(ellipse at top left,#fffef3,transparent 68%),linear-gradient(140deg,#ffebda,#f5dcf1);border:1px solid white;box-shadow:0 24px 90px #11082466;pointer-events:auto}
+article small{color:#93516d}h2{font:italic 36px Georgia;margin:14px 0}
+p{font:clamp(17px,2vw,19px)/1.55 system-ui;margin:15px 0;text-align:left}
+article button{margin-top:8px;color:white;background:linear-gradient(105deg,#42285e,#963f70,#644794);background-size:180%;box-shadow:0 6px 18px #73295742}
+article p{animation:enter .8s .24s both}article p+p{animation-delay:.48s}
+footer{position:absolute;bottom:24px;left:0;right:0}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#music[aria-pressed=true]{color:#ffe3ae;border-color:#ffdaa088}
+@media(max-height:650px){main{padding:82px 14px 88px}.mail{margin-bottom:12px}h1{font-size:40px;margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
 </style>
-<canvas></canvas><main><section><small>✦　 2 0 2 7　 ✦</small><h1>С Новым годом,<br><i>Зуля!</i></h1><div id="note" aria-live="polite"></div><button id="read">✉　Открыть письмо</button><button id="again" hidden>Ещё одна записка ✦</button><span id="hint">Нажми на небо, чтобы запустить салют</span></section>
-<article hidden><h2>Зуля, с Новым годом!</h2>
-<p>Я тут подумал, что ты и так сегодня раз десять прочитаешь «счастья, здоровья». Поэтому вот. Сделал тебе сайт ахах</p>
-<p>Если серьёзно, я очень рад, что мы с тобой познакомились. Мне нравится, что с тобой можно просто болтать о всякой фигне :)</p>
-<p>Хочу, чтобы в этом году у тебя наконец получилось то, о чём ты давно думаешь. И чтобы по утрам можно было ещё пять минут поспать. Ладно, лучше час.</p>
-<p>А теперь загадай желание. Я пока салют подготовлю</p>
-<button id="wish">Загадала!</button></article></main>
+<div class="sky"></div><canvas aria-hidden="true"></canvas>
+<nav><small>✦ 2027</small><button class="glass" id="music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-3v14M9 9l12-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="16" rx="3.5" ry="3"/></svg><span>Включить музыку</span></button></nav>
+<main>
+<section>
+<div class="mail" aria-hidden="true"><div></div><div class="paper">✦</div><div class="front"></div><div class="lid"></div><b>✦</b></div>
+<h1>С Новым годом,<em>Зуля!</em></h1>
+<button id="read">Открыть письмо <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+</section>
+<article hidden><small>✦　2027　✦</small><h2>Зуля, с Новым годом!</h2>
+<p>Знаешь, я очень рад, что мы с тобой познакомились. Ты такая прикольная, мне реально нравится с тобой общаться :)</p>
+<p>Желаю тебе всего самого лучшего в новом году. Надеюсь, у тебя всё получится так, как ты хочешь!</p>
+<button id="back">Закрыть письмо</button></article>
+<footer><button class="glass" id="fire">✧　Запустить салют</button></footer>
+</main>
 <script>
-const c=document.querySelector('canvas'),g=c.getContext('2d'),s=document.querySelector('section'),a=document.querySelector('article'),b=document.querySelector('#read'),w=document.querySelector('#wish'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const c=document.querySelector('canvas'),g=c.getContext('2d'),s=document.querySelector('section'),a=document.querySelector('article'),b=document.querySelector('#read'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let W,H,f=[],sky=document.createElement('canvas'),d=sky.getContext('2d'),stars=[];
 function dot(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
 function resize(){
 W=c.width=sky.width=innerWidth;H=c.height=sky.height=innerHeight;
-let bg=d.createLinearGradient(0,0,0,H);['#070f2d','#242854','#604e94','#f69cbb','#838acf'].forEach((v,i)=>bg.addColorStop(i/4,v));d.fillStyle=bg;d.fillRect(0,0,W,H);
+
 for(let i=0;i<W*.42;i++)dot(d,Math.random()*W,Math.random()*H*.72,Math.random()*1.25,'#fff9');
-let x=W*.81,y=H*.145,r=Math.min(W,H)*.05;d.shadowColor='#ffe8aa';d.shadowBlur=38;dot(d,x,y,r,'#fff4d6');d.shadowBlur=0;
+let x=W*.84,y=H*.18,r=Math.min(W,H)*.05;d.shadowColor='#ffe8aa';d.shadowBlur=38;dot(d,x,y,r,'#fff4d6');d.shadowBlur=0;
 for(let j=0;j<4;j++){
 let col=['#665a92','#48447c','#252855','#101935'][j];
 for(let k=-5;k<W+10;k+=j<2?2:7){
-let h=H*(.73+j*.077+.033*Math.sin(k/W*8+j)-.13*Math.pow(2*k/W-1,2)),t=(.2+Math.random()*.8)*(j+1)*H*.048;
+let h=H*(.79+j*.069+.033*Math.sin(k/W*8+j)-.13*Math.pow(2*k/W-1,2)),t=(.2+Math.random()*.8)*(j+1)*H*.043;
 d.fillStyle=col;d.fillRect(k,h,9,H);
 for(let l=0;l<7;l++){let p=h-t+t*l*.125,u=t*(.05+l*.026);d.beginPath();d.moveTo(k,p);d.lineTo(k-u,p+t*.34);d.lineTo(k+u,p+t*.34);d.fill()}
 if(j===3&&Math.random()<.45){d.shadowBlur=9;d.shadowColor='orange';dot(d,k,h-t*.6*Math.random(),1.7,'#ffda89');d.shadowBlur=0}
 }}
-f=Array.from({length:W*.22},()=>[Math.random()*W,Math.random()*H,Math.random()*2+.45]);}
-const note=document.querySelector('#note'),again=document.querySelector('#again'),hint=document.querySelector('#hint');
-const notes=[
-'Желаю тебе хотя бы раз проснуться с мыслью «блин, я проспала» и вспомнить, что сегодня выходной.',
-'Пусть в этом году у тебя будет фотка, которая сразу понравится. С первого раза. Да, я верю в чудеса.',
-'Пусть тебе достанется самый сладкий мандарин. И без косточек, естественно.',
-'Желаю тебе так смеяться, чтобы уже забыть из-за чего, а потом снова начать.',
-'Пусть в нужный момент в наушниках случайно заиграет та самая песня.',
-'А знаешь что? Загадывай ещё одно. Салютов у меня много :)',
-'Пусть в этом году «надо как-нибудь сходить» почаще заканчивается вопросом «ты уже вышла?»',
-'Пусть у тебя будет побольше вечеров, когда жалко ложиться спать, потому что день слишком классный.',
-'Желаю тебе найти деньги в кармане куртки. Желательно свои ахах',
-'Пусть в самый обычный вторник случится что-то такое, о чём ты потом весь год будешь рассказывать.'
-];
-let deck=[],last=-1;
-try{let data=JSON.parse(localStorage.winterDeck);if(data&&Array.isArray(data.deck)&&data.deck.every(i=>notes[i]))({deck,last}=data)}catch{}
-function next(){
- if(!deck.length){
- deck=notes.map((_,i)=>i);
- for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
- if(deck.at(-1)===last)deck.reverse()
- }
- last=deck.pop();note.textContent=notes[last];
- try{localStorage.winterDeck=JSON.stringify({deck,last})}catch{}
- if(!still)note.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:400})
+f=Array.from({length:Math.min(350,W*.32)},()=>[Math.random()*W,Math.random()*H,Math.random()*2+.45]);}
+
+const $=id=>document.getElementById(id),music=$('music'),back=$('back');
+let ctx,bus,timer,step=0,playing=false;
+function sound(){
+ if(!window.AudioContext)return;
+ if(!ctx){ctx=new AudioContext();bus=ctx.createGain();bus.connect(ctx.destination)}
+ if(ctx.state==='suspended')ctx.resume()
 }
-let colors=['#ffafa4','#ffda83','#91fff0','#b9bcff','#ff93db'],prev=0,trail=0;
-function burst(x,y){
- let col=colors[Math.floor(Math.random()*colors.length)],style=Math.floor(Math.random()*3);
- if(still){hint.textContent='✦  ✧  ✦  ✧  ✦';return}
- for(let i=0;i<100;i++){
- let t=i*Math.PI/50,v=(style===0?3.1:style===1?1+Math.random()*3:2.4+1.3*Math.cos(5*t))*Math.min(1,W/490);
- stars.push([x,y,v*Math.cos(t),v*Math.sin(t),1,i%4?col:'#fff8cd'])
- }
- stars=stars.slice(-900)
+function tone(n,delay=0,len=1,vol=.04,song=false){
+ if(!ctx)return;
+ let at=ctx.currentTime+delay;
+ for(let k of [1,2,3]){
+ let o=ctx.createOscillator(),v=ctx.createGain();
+ o.frequency.value=440*2**((n-69)/12)*k;
+ v.gain.setValueAtTime(.00001,at);v.gain.exponentialRampToValueAtTime(vol/k**3,at+.022);
+ v.gain.exponentialRampToValueAtTime(.00001,at+len/Math.sqrt(k));
+ o.connect(v);v.connect(song?bus:ctx.destination);o.start(at);o.stop(at+len+.03)
+ }}
+const tune=[76,0,79,83,81,79,76,0,74,0,76,79,0,74,71,0,72,76,79,0,83,0,81,79,78,74,71,0,74,0,0,0,76,79,83,0,86,83,79,0,81,0,79,76,74,0,71,0,72,0,76,79,81,79,76,72,74,0,71,74,67,0,0,0];
+function beat(){
+ let n=tune[step],bass=[48,43,45,47,48,43,41,43][step>>3];
+ if(n)tone(n,0,2.2,.038,true);
+ if(step%4===0){tone(bass,0,3,.05,true);tone(bass+7,.19,2,.024,true)}
+ step=(step+1)%tune.length
 }
-addEventListener('click',e=>{if(a.hidden&&!e.target.closest('button'))burst(e.clientX,e.clientY)});
-addEventListener('pointermove',e=>{if(still||!a.hidden||e.timeStamp-trail<32||stars.length>850)return;
-trail=e.timeStamp;stars.push([e.clientX,e.clientY,Math.random()-.5,-.55,.68,'#ffeab5'])});
+music.onclick=()=>{sound();if(!ctx)return;playing=!playing;music.setAttribute('aria-pressed',playing);music.querySelector('span').textContent=playing?'Выключить музыку':'Включить музыку';
+ bus.gain.setTargetAtTime(playing?1:0,ctx.currentTime,.045);
+ if(playing){beat();timer=setInterval(beat,375)}else clearInterval(timer)};
+let prev=0,rockets=[],palette=['#ffe094','#f8a2d7','#80ffec','#b8aaff','#ffab80'];
+function launch(x,y){
+ if(still){tone(84);return}
+ if(rockets.length<15)rockets.push({x,y,t:0,h:H-y,col:palette[Math.floor(Math.random()*5)]})
+}
+function explode(r){
+ let type=Math.floor(Math.random()*3);
+ for(let i=0;i<135;i++){
+ let angle=i*2.4,speed=(type===1?3.7:Math.random()**.45*4.6)*(type===2?1+.28*Math.cos(angle*5):1)*Math.min(1,W/540);
+ stars.push({x:r.x,y:r.y,dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed,life:1,fade:.009+Math.random()*.009,col:i%4?r.col:'#fff0c5'})
+ }
+ stars=stars.slice(-1500);tone(48,0,.34,.055);tone(84+Math.floor(Math.random()*8),.11,1,.014)
+}
+function glow(x,y,r,col){
+ let l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,col);l.addColorStop(1,'transparent');g.fillStyle=l;g.fillRect(x-r,y-r,r*2,r*2)
+}
 function frame(time){
- let dt=Math.min(2,(time-prev)/16.67);prev=time;g.drawImage(sky,0,0);
- g.globalCompositeOperation='screen';
- for(let j=0;j<2;j++){
- let glow=g.createLinearGradient(0,0,0,H*.43);
- glow.addColorStop(0,'transparent');glow.addColorStop(.55,j?'#81ffd52b':'#a379ff40');glow.addColorStop(1,'transparent');g.fillStyle=glow;
- for(let x=0;x<W;x+=4){let offset=H*.076*Math.sin(x/W*6+time*.00045+j*2);g.fillRect(x,offset,4,H*.43)}
+ let dt=Math.min(2,(time-prev)/16.67);prev=time;
+ g.clearRect(0,0,W,H);g.drawImage(sky,0,0);g.globalCompositeOperation='screen';
+ for(let i=0;i<36;i++){
+ let x=W*((i*.618)%1),y=H*((i*.351)% .68),v=.5+.5*Math.sin(i+time*.0018);
+ g.globalAlpha=v;glow(x,y,8,'#ffcdef88');dot(g,x,y,1,'white')
  }
- let u=(time%7100)/1250;
- if(u<1&&!still){let x=W*(.1+u*.68),y=H*(.02+u*.25);g.globalAlpha=Math.sin(Math.PI*u);let grad=g.createLinearGradient(x-W*.16,y-H*.059,x,y);grad.addColorStop(0,'transparent');grad.addColorStop(1,'#fffdda');g.strokeStyle=grad;g.beginPath();g.moveTo(x-W*.16,y-H*.059);g.lineTo(x,y);g.stroke();dot(g,x,y,2,'white');g.globalAlpha=1}
- for(let p of f){dot(g,p[0]+12*Math.sin(time*.001+p[1]*.01),p[1],p[2],'#ffffffaa');p[1]=(p[1]+p[2]*.42*dt)%H}
- stars=stars.filter(p=>p[4]>0);
- for(let p of stars){g.globalAlpha=p[4];g.strokeStyle=p[5];g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]-p[2]*3,p[1]-p[3]*3);g.stroke();dot(g,p[0],p[1],1.6*p[4],p[5]);p[0]+=p[2]*dt;p[1]+=p[3]*dt;p[3]+=.033*dt;p[4]-=.011*dt}
- g.globalAlpha=1;g.globalCompositeOperation='source-over';if(!still)requestAnimationFrame(frame)
+ g.globalAlpha=1;
+ let u=(time%6500)/1300;
+ if(u<1&&!still){let x=W*(.1+u*.7),y=H*(.04+u*.25);g.globalAlpha=Math.sin(Math.PI*u);let grad=g.createLinearGradient(x-W*.14,y-H*.05,x,y);grad.addColorStop(0,'transparent');grad.addColorStop(1,'#fffdda');g.strokeStyle=grad;g.beginPath();g.moveTo(x-W*.14,y-H*.05);g.lineTo(x,y);g.stroke();glow(x,y,12,'#fff4ca');g.globalAlpha=1}
+ for(let p of f){let x=p[0]+15*Math.sin(time*.00072+p[1]*.009);dot(g,x,p[1],p[2]*.72,'#fffafa9a');if(p[2]>2.15)glow(x,p[1],p[2]*4,'#ffeaca50');p[1]=(p[1]+p[2]*.34*dt)%H}
+ for(let r of rockets){r.t+=dt*.023;let y=r.y+r.h*(1-r.t)**2;
+ glow(r.x,y,14,r.col);dot(g,r.x,y,2,'white');
+ for(let j=1;j<12;j++)dot(g,r.x,y+j*3,1-j*.08,r.col);
+ if(r.t>=1){glow(r.x,r.y,110,r.col);explode(r)}}
+ rockets=rockets.filter(r=>r.t<1);
+ for(let p of stars){g.globalAlpha=Math.max(0,p.life)*(.75+.25*Math.sin(p.life*44));g.strokeStyle=p.col;g.lineWidth=1.5;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.dx*4,p.y-p.dy*4);g.stroke();dot(g,p.x,p.y,1.4,'white');
+ p.x+=p.dx*dt;p.y+=p.dy*dt;p.dy+=.036*dt;p.dx*=.984**dt;p.dy*=.984**dt;p.life-=dt*p.fade}
+ stars=stars.filter(p=>p.life>0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ if(!still)requestAnimationFrame(frame)
 }
-if(still)hint.hidden=true;
 onresize=()=>{resize();if(still)frame(0)};onresize();if(!still)frame(0);
-b.onclick=()=>{s.hidden=true;a.hidden=false;w.focus({preventScroll:true});scrollTo(0,0)};
-again.onclick=()=>{next();burst(W*(.12+.76*Math.random()),H*.18)};
-w.onclick=()=>{a.hidden=true;s.hidden=false;s.className='end';s.querySelector('h1').innerHTML='Пусть всё<br><i>сбудется!</i>';b.textContent='Прочитать ещё раз';again.hidden=false;next();again.focus({preventScroll:true});scrollTo(0,0);
-[.18,.83,.48,.27,.73].forEach((x,i)=>setTimeout(()=>{if(a.hidden)burst(W*x,H*(.12+Math.random()*.21))},i*310))}
+$('fire').onclick=()=>{sound();[.15,.84,.32,.68,.5].forEach((x,i)=>setTimeout(()=>launch(W*x,H*(.12+Math.random()*.23)),i*270))};
+addEventListener('click',e=>{if(!e.target.closest('button,article')){sound();launch(e.clientX,e.clientY)}});
+b.onclick=()=>{sound();[72,76,79,84].forEach((n,i)=>tone(n,i*.14,1.6));b.disabled=true;s.className='opening';
+setTimeout(()=>{s.hidden=true;a.hidden=false;back.focus({preventScroll:true});b.disabled=false;scrollTo(0,0)},still?0:1010)};
+back.onclick=()=>{sound();tone(79);tone(76,.1);a.hidden=true;s.className='';s.hidden=false;b.focus({preventScroll:true});scrollTo(0,0)};
 </script></html>
