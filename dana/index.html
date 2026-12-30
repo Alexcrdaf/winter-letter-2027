@@ -33,6 +33,7 @@ em{font:italic 24px Georgia;color:#ffdfab}
 @keyframes appear{from{opacity:0;transform:translateY(20px) scale(.95)}}
 @keyframes leave{to{opacity:0;transform:translateY(-35px) scale(1.07)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#letter{transition:opacity .55s}#letter.wish{opacity:0;pointer-events:none}
 </style>
 <canvas aria-hidden="true"></canvas>
 <main>
@@ -81,7 +82,7 @@ em{font:italic 24px Georgia;color:#ffdfab}
 <small>✦　ДАНЕ　✦</small>
 <h2 tabindex="-1">С Новым годом!</h2>
 <p>Дана, я очень рад, что мы познакомились. С тобой можно и посмеяться, и поговорить обо всём на свете. Ты правда очень добрая и прикольная, и мне нравится с тобой общаться.</p>
-<p>Желаю тебе в новом году побольше счастливых моментов, поменьше переживаний и людей рядом, которые будут тебя ценить.</p>
+<p>Желаю тебе в новом году побольше счастливых моментов, поменьше переживаний. Пусть рядом будут люди, которые тебя ценят.</p>
 <p>Помнишь, как ты написала «я щас улыбаюсь», когда я подарил тебе мишку?</p>
 <p>Надеюсь, ты сейчас снова улыбаешься)</p>
 <em>Лёша</em>
@@ -104,7 +105,7 @@ function burst(a,b){
  const hue=[42,169,335,205,24][Math.floor(rand()*5)];
  for(let i=0;i<78;i++){let j=i*tau/78,v=(1+rand()*3.8)*Math.min(1,w/600);sparks.push({a,b,u:v*Math.sin(j),v:v*Math.cos(j),life:1,color:'hsl('+(hue+rand()*20)+' 100% 75%)'})}
 }
-function show(){
+let timer;function show(){
  if(still)return;
  pending=Array.from({length:14},(_,i)=>[performance.now()+i*320,w*(i%2?.86:.14)+w*(rand()-.5)*.18,h*(.07+rand()*.61)]);
 }
@@ -150,7 +151,9 @@ $('open').onclick=()=>{
  $('open').disabled=true;$('start').classList.add('out');show();
  setTimeout(()=>{$('start').hidden=true;$('letter').hidden=false;scrollTo(0,0);document.querySelector('h2').focus({preventScroll:true})},still?0:510)
 };
-$('again').onclick=()=>{show();$('again').textContent=still?'Пусть сбудется! ✦':'Пусть сбудется! Ещё салют ✦'};
-$('back').onclick=()=>{pending=[];$('start').hidden=false;$('start').classList.remove('out');$('open').disabled=false;$('letter').hidden=true;scrollTo(0,0);$('open').focus({preventScroll:true})}
+$('again').onclick=()=>{show();
+ if(!still){clearTimeout(timer);$('letter').classList.add('wish');timer=setTimeout(()=>$('letter').classList.remove('wish'),4400)}
+ $('again').textContent=still?'Пусть сбудется! ✦':'Пусть сбудется! Ещё салют ✦'};
+$('back').onclick=()=>{clearTimeout(timer);$('letter').classList.remove('wish');pending=[];$('start').hidden=false;$('start').classList.remove('out');$('open').disabled=false;$('letter').hidden=true;scrollTo(0,0);$('open').focus({preventScroll:true})}
 </script>
 </html>
