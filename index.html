@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Для Зули ✦ 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101332;color:ivory;text-align:center;font-family:Georgia,serif}canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}main{min-height:100svh;display:grid;place-items:center;padding:2rem 1rem 13svh}small{font:600 12px Arial;letter-spacing:5px;color:#ffe3b1}h1{font:normal clamp(38px,7vw,94px)/1.05 Georgia;margin:24px 0 34px;letter-spacing:-.045em;text-shadow:0 4px 25px #21204a}i{color:#ffe4b3;font-size:1.18em}button{border:0;border-radius:40px;background:#ffe5b7;color:#322345;font:bold 16px Arial;padding:17px 28px;cursor:pointer;box-shadow:0 0 36px #ffdfaa40;transition:.3s}button:hover{transform:translateY(-3px);background:ivory}article{max-width:475px;background:#fffaed;color:#332544;padding:30px clamp(20px,5vw,45px);border-radius:6px;box-shadow:0 15px 65px #100b364d;animation:rise .6s}article button{background:#372e54;color:white}article button:hover{background:#514772}h2{font:italic 36px Georgia;margin:0}p{font:18px/1.5 Georgia} @keyframes rise{from{opacity:0;transform:translateY(22px)}}@media(prefers-reduced-motion:reduce){article{animation:none}}
+</style>
+<canvas></canvas><main><section><small>✦　 2 0 2 7　 ✦</small><h1>С Новым годом,<br><i>Зуля!</i></h1><button id="read">✉　Открыть письмо</button></section>
+<article hidden><h2>Зуля, привет!</h2><p>Я хотел просто написать тебе «С Новым годом!», а потом подумал, что будет прикольнее сделать для тебя целый маленький сайт. Даже снег тут идёт специально для тебя :)</p><p>Я рад, что мы познакомились. Спасибо за наши разговоры!</p><p>Желаю тебе в 2027 году почаще смеяться до слёз, находить песни, которые хочется слушать на повторе, и получать хорошие новости в самые обычные дни.</p><p>А теперь загадай желание. Только никому не говори, какое ✨</p><button id="wish">Загадала!</button></article></main>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),s=document.querySelector('section'),a=document.querySelector('article'),b=document.querySelector('#read'),w=document.querySelector('#wish'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,f=[],sky=document.createElement('canvas'),d=sky.getContext('2d'),stars=[];
+function dot(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+function resize(){
+W=c.width=sky.width=innerWidth;H=c.height=sky.height=innerHeight;
+let bg=d.createLinearGradient(0,0,0,H);['#070f2d','#242854','#604e94','#f69cbb','#838acf'].forEach((v,i)=>bg.addColorStop(i/4,v));d.fillStyle=bg;d.fillRect(0,0,W,H);
+for(let i=0;i<W*.42;i++)dot(d,Math.random()*W,Math.random()*H*.72,Math.random()*1.25,'#fff9');
+let x=W*.81,y=H*.145,r=Math.min(W,H)*.05;d.shadowColor='#ffe8aa';d.shadowBlur=38;dot(d,x,y,r,'#fff4d6');d.shadowBlur=0;
+for(let j=0;j<4;j++){
+let col=['#665a92','#48447c','#252855','#101935'][j];
+for(let k=-5;k<W+10;k+=j<2?2:7){
+let h=H*(.73+j*.077+.033*Math.sin(k/W*8+j)-.13*Math.pow(2*k/W-1,2)),t=(.2+Math.random()*.8)*(j+1)*H*.048;
+d.fillStyle=col;d.fillRect(k,h,9,H);
+for(let l=0;l<7;l++){let p=h-t+t*l*.125,u=t*(.05+l*.026);d.beginPath();d.moveTo(k,p);d.lineTo(k-u,p+t*.34);d.lineTo(k+u,p+t*.34);d.fill()}
+if(j===3&&Math.random()<.45){d.shadowBlur=9;d.shadowColor='orange';dot(d,k,h-t*.6*Math.random(),1.7,'#ffda89');d.shadowBlur=0}
+}}
+f=Array.from({length:W*.22},()=>[Math.random()*W,Math.random()*H,Math.random()*2+.45]);}
+function frame(time){g.drawImage(sky,0,0);for(let p of f){dot(g,p[0]+9*Math.sin(time*.001+p[1]*.01),p[1],p[2],'#ffffffaa');p[1]=(p[1]+p[2]*.42)%H}
+stars=stars.filter(p=>p[4]>0);for(let p of stars){g.globalAlpha=p[4];dot(g,p[0],p[1],2,p[5]);p[0]+=p[2];p[1]+=p[3];p[3]+=.035;p[4]-=.009}g.globalAlpha=1;if(!still)requestAnimationFrame(frame)}
+onresize=()=>{resize();if(still)frame(0)};onresize();if(!still)frame(0);
+b.onclick=()=>{s.hidden=true;a.hidden=false;w.focus({preventScroll:true});scrollTo(0,0)};
+w.onclick=()=>{a.hidden=true;s.hidden=false;s.querySelector('h1').innerHTML='Пусть всё<br><i>сбудется!</i>';b.textContent='Прочитать ещё раз';b.focus({preventScroll:true});scrollTo(0,0);
+for(let i=0;i<240;i++){let v=Math.random()*4;stars.push([W*(i%2?.17:.83),H*.32,v*Math.cos(i),v*Math.sin(i)-1,1,['#ffe194','#fff','#ffacd3'][i%3]])}}
+</script></html>
